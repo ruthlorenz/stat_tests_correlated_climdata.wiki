@@ -69,7 +69,7 @@ Ruth Lorenz
 
 ## Examples:
 ```
-x<-array(NA,dim=c(20,50,31))`
+x<-array(NA,dim=c(20,50,31))
 y<-array(NA,dim=c(20,50,31))
 
 for (lon in 1:20){
