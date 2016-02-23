@@ -68,8 +68,7 @@ Ruth Lorenz
  `t.test`
 
 ## Examples:
-`
-x<-array(NA,dim=c(20,50,31))
+`x<-array(NA,dim=c(20,50,31))`
 y<-array(NA,dim=c(20,50,31))
 
 for (lon in 1:20){
@@ -81,5 +80,4 @@ for (lon in 1:20){
 }
 
 test3d<-modTtest3d(x,y,alternative = c("two.sided"),conf.level=0.95)
-print(test3d)
-`
+`print(test3d)`
