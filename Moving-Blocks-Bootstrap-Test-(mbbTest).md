@@ -50,3 +50,19 @@ Wilks, D.S., 1997, Resampling Hypothesis Tests for Autocorrelated Fields, *J. Cl
 
 ## Author:
 Ruth Lorenz
+
+## Examples:
+```
+x<-array(NA,dim=c(20,50,31))
+y<-array(NA,dim=c(20,50,31))
+
+for (lon in 1:20){
+        for (lat in 1:50){
+                #create timeseries with AR(1) correlation
+                x[lon,lat,]<-arima.sim(list(ar = 0.3),n=31,rand.gen=rnorm,sd=0.1,mean=0)
+                y[lon,lat,]<-arima.sim(list(ar = 0.3),n=31,rand.gen=rnorm,sd=0.1,mean=0)
+        }
+}
+mbb <- mbbTest(x,y,siglev=0.05,nb=10,verbose=FALSE)
+print(mbb)
+```
