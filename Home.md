@@ -5,8 +5,7 @@ Welcome to the stat_tests_correlated_climdata wiki!
 Significance tests for autocorrelated data (modified t-test and moving blocks bootstrapping) and two field significance tests to be used with the modified t-test (Walkers test and False discovery rate). The moving blocks bootstrapping also includes a test for field significance.
 
 ##Details:
-* Package: multVarTestAutocorr
-* Type: Package
+
 * Version: 1.0
 * Date: 2016-02-23
 * License: GPL-2
