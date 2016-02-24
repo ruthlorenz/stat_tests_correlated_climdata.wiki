@@ -1,20 +1,20 @@
 # Modified t-test for [lon,lat,time] data
 
-## Description:
+## Description
 Modified student t-test for autocorrelated data
 using equivalent sample size. The method is based on
 Zwiers and von Storch, J. Clim 1995, p. 336-351.  
 For small sample sizes (<=30) a lookup table test is
 used (also described in above publication). This function only works for 3d [lon,lat,time] data.
 
-## Usage:
+## Usage
 `modTtest3d(x, ...)`
 
 `modTtest3d(x, y = NULL, alternative = c("two.sided", "less", "greater"), mu = 0, paired = FALSE, var.equal = TRUE, conf.level = 0.95, timevals=NULL, ...)`
 
 `modTtest3d(formula, data, subset, na.action, ...)`
 
-### Arguments:
+### Arguments
   * x: a (non-empty) numeric array of data values with dimensions longitude, latitude, time where time is autocorrelated AR(1)
   * y: an optional (non-empty) numeric array of data values with dimensions longitude, latitude, time where time is autocorrelated AR(1)
   * alternative: a character string specifying the alternative
@@ -33,7 +33,7 @@ used (also described in above publication). This function only works for 3d [lon
 }
   * ...: further arguments to be passed to or from methods, not used at the moment.
 
-## Details:
+## Details
 Performs a modified t-test using the equivalent sample size in case of autocorrelation in the data (Zwiers and von Storch, 1995).  When the sample size is too small (<= 30) to obtain robust results a look-up table test is performed.
 
 Either one sample or two sample tests can be performed, the function needs timeseries of at least 12, otherwise the lookup table test fails. The lookup table test also is not suited for negative correlations <=-0.3. For negative autocorrelations and sample sizes larger than 30 a standard student t-test is performed.
@@ -46,7 +46,7 @@ If paired is `TRUE` then both x and y must be specified and they must be the sam
 
 If the input data are effectively constant (compared to the larger of the two means) an error is generated.
 
-## Value:
+## Value
 A list with class `htest` containing the following components:
 * statistic: the value of the t-statistic.
 * parameter: the degrees of freedom for the t-statistic. Is NA for the lookup table test
@@ -58,13 +58,13 @@ A list with class `htest` containing the following components:
 * method: a character string indicating what type of t-test was performed
 * data.name: a character string giving the name(s) of the data
 
-## References:
+## References
 Zwiers and von Storch, 1995, Taking serial correlation into account in tests of the mean, *J. Clim*,_8_, p. 336--351.
 
-## Author:
+## Author
 Ruth Lorenz
 
-### See also:
+## See also
  `t.test`
 
 ## Examples:
