@@ -17,14 +17,14 @@ Ruth Lorenz
 
 email: ruthl.lorenz22@gmail.com
 
-##References:
+##References
 Zwiers and von Storch, 1995, Taking serial correlation into account in tests of the mean, *J. Clim*, __8__, p. 336--351.
 
 Wilks, D.S., 1997, Resampling Hypothesis Tests for Autocorrelated Fields, *J. Clim.*, __10__, p.65--82.
 
 Wilks, D.S., 2006, On "Field Significance" and the False Discovery Rate, *J. Appl. Meteorol. Climatol.*, __45__, p. 1181--1189.
 
-##Examples:
+##Examples
 ``````
 x<-array(NA,dim=c(20,50,31))
 y<-array(NA,dim=c(20,50,31))
