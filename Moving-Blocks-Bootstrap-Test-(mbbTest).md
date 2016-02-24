@@ -5,17 +5,20 @@ Moving blocks bootstrapping resampling test for differences of means that accoun
 ## Usage
 `mbbTest(x, ...)`
 
-`mbbTest(x, y, L = 1, siglev = 0.05, alpha = 0.05, nb = 1000, verbose = FALSE, timevals = NULL, ...)`
+`mbbTest(x, y = NULL, mu = 0, model = "AR1", L = NULL, siglev=0.05, alpha=0.05, nb=1000, verbose = FALSE, timevals = NULL, na.rm = TRUE, ...)`
 
 ## Arguments
-  * x: a (non-empty) numeric array of data values with dimensions longitude, latitude, time where time is autocorrelated AR(1)
-  * y: an optional (non-empty) numeric array of data values with dimensions longitude, latitude, time where time is autocorrelated AR(1)
-  * L: optional block length, if not given estimated by *L=(n-L+1)<sup>(2/3)(1-1/V')</sup>*
+  * x: a (non-empty) numeric array of data values with dimensions longitude, latitude, time where time is autocorrelated AR(1) or AR(2)
+  * y: an optional (non-empty) numeric array of data values with dimensions longitude, latitude, time where time is autocorrelated AR(1) or AR(2)
+  * mu: a number indicating the true value of the mean (or difference in means if you are performing a two sample test), default mu = 0
+  * model: flag identifying the auto-correlation dependance in the data, either "AR1" or "AR2", determines how the block length L is calculated
+  * L: optional block length, if not given estimated by *L=(n-L+1)<sup>(2/3)(1-1/V')</sup>* (for model = AR1) or *L=(n-L+1)<sup>(2/3)(1-1 sqrt(4V'))</sup>* (for model = AR2)
   * siglev: local significance level
   * alpha: global significance level
   * nb: number of bootstrapping samples
   * verbose: logical, if TRUE every 100 bootstrap is reported
   * timevals: optional number of timevalues n in the x (y) timeseries. If provided the function checks for correct dimensions.
+  * na.rm: a function which indicates what should happen when the data contain `NA`s.
   * ...: further arguments to be passed to or from methods, not used at the moment.
 
 ## Details
@@ -28,7 +31,7 @@ with
 and  
 ![](http://mathurl.com/goze3oz.png)  
 Where ![](http://mathurl.com/zsfq9ky.png) is the autocorrelation at lag ![](http://mathurl.com/z52xzoz.png) and *n* the number of samples in the whole timeseries.
-Follows the procedure in Wilks (1997) for the moving blocks bootstrapping for first-order autoregressive processes. It is a two-sample test for differences in the mean.
+Follows the procedure in Wilks (1997) for the moving blocks bootstrapping for first-order and second-order autoregressive processes. It is a two-sample test for differences in the mean.
 
 ## Value
 A list with class `mbbtest` containing the following components:
